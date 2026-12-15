@@ -16,7 +16,11 @@
   <main class="page">
     <header class="topbar">
       <a class="brand" href="./" aria-label="Daily Question home"><span class="mark">d.</span><span>daily question</span></a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><span id="theme-icon">☾</span></button>
+      <div class="topbar-actions">
+        <button class="account-button" id="auth-button" type="button">Sign in</button>
+        <button class="history-button" id="history-button" type="button" hidden>My answers</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><span id="theme-icon">☾</span></button>
+      </div>
     </header>
     <section class="question-area" id="question-wrap">
       <div class="eyebrow"><span class="eyebrow-dot"></span> A SMALL DAILY PROMPT</div>
@@ -25,22 +29,32 @@
       <form class="answer-area" id="answer-form">
         <label class="sr-only" for="answer">Your answer</label>
         <textarea id="answer" rows="4" placeholder="Answer however you like"></textarea>
-        <p class="privacy-note">Your data is not recorded. Your answer stays on this page.</p>
+        <p class="privacy-note" id="privacy-note">Your answer stays on this page unless you sign in and submit it.</p>
         <div class="answer-actions">
           <button class="submit-button" id="submit-button" type="submit">Submit answer <span aria-hidden="true">↗</span></button>
           <button class="skip-button" id="skip-button" type="button">I don't know <span aria-hidden="true">↗</span></button>
         </div>
       </form>
+      <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
       <section class="sample-answer" id="sample-answer" hidden aria-live="polite">
-        <div class="sample-label">A POSSIBLE ANSWER</div>
+        <div class="sample-label" id="sample-label">A POSSIBLE ANSWER</div>
         <p id="sample-answer-text"></p>
-        <span class="sample-footnote">Just one example — your answer can be completely different.</span>
+        <span class="sample-footnote" id="sample-footnote">Just one example — your answer can be completely different.</span>
+      </section>
+      <section class="history-panel" id="history-panel" hidden aria-live="polite">
+        <div class="history-heading">
+          <div>
+            <div class="sample-label">YOUR PRIVATE ARCHIVE</div>
+            <h2>Your answers</h2>
+          </div>
+          <button class="history-close" id="history-close" type="button" aria-label="Close answer history">×</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
       </section>
       <p class="hint" id="hint">One question. Take it wherever you like.</p>
     </section>
     <footer class="footer"><span>Made for a curious mind.</span><span id="counter"></span></footer>
   </main>
-  <script src="script.js"></script>
-  <script type="module" src="supabase-client.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
