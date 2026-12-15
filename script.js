@@ -1,0 +1,14 @@
+const QUESTION_KEY="daily-question-state-v1",THEME_KEY="daily-question-theme-v1";
+const questionEl=document.getElementById("question"),dateEl=document.getElementById("date-label"),skipButton=document.getElementById("skip-button"),wrap=document.getElementById("question-wrap"),counterEl=document.getElementById("counter"),themeToggle=document.getElementById("theme-toggle"),themeIcon=document.getElementById("theme-icon"),answerEl=document.getElementById("answer");
+let questions=[];
+function localDateKey(){const now=new Date(),y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,"0"),d=String(now.getDate()).padStart(2,"0");return `${y}-${m}-${d}`}
+function readState(){try{return JSON.parse(localStorage.getItem(QUESTION_KEY))||{}}catch{return{}}}
+function saveState(state){try{localStorage.setItem(QUESTION_KEY,JSON.stringify(state))}catch{}}
+function randomIndex(excluded){const blocked=new Set(excluded),available=questions.map((_,i)=>i).filter(i=>!blocked.has(i));return available.length?available[Math.floor(Math.random()*available.length)]:Math.floor(Math.random()*questions.length)}
+function showQuestion(index,animate=false){if(animate){wrap.classList.remove("changing");void wrap.offsetWidth;wrap.classList.add("changing")}questionEl.textContent=questions[index];if(answerEl)answerEl.value="";counterEl.textContent=`${questions.length.toLocaleString()} questions`}
+function startOrRestore(){const today=localDateKey(),state=readState();if(state.date===today&&Number.isInteger(state.current)&&questions[state.current]){showQuestion(state.current);return}const used=Array.isArray(state.used)?state.used:[],index=randomIndex(used);saveState({date:today,current:index,used:[...used,index]});showQuestion(index)}
+function nextQuestion(){const state=readState(),used=Array.isArray(state.used)?state.used:[],index=randomIndex([...used,state.current]);saveState({date:localDateKey(),current:index,used:[...used,index]});showQuestion(index,true)}
+function applyTheme(theme){document.documentElement.dataset.theme=theme;themeIcon.textContent=theme==="dark"?"☀":"☾";try{localStorage.setItem(THEME_KEY,theme)}catch{}}
+themeToggle.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));skipButton.addEventListener("click",nextQuestion);
+dateEl.textContent=new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric"}).format(new Date());applyTheme((()=>{try{return localStorage.getItem(THEME_KEY)||"light"}catch{return"light"}})());
+fetch("questions.json").then(r=>{if(!r.ok)throw Error("Question list could not be loaded.");return r.json()}).then(data=>{if(!Array.isArray(data)||!data.length)throw Error("Question list is empty.");questions=data;startOrRestore()}).catch(()=>{questionEl.textContent="Couldn't load the questions. Try refreshing the page.";skipButton.disabled=true;skipButton.style.opacity=".55"});
