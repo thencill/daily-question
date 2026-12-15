@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf8">
+  <meta name="description" content="One small question to think about each day.">
+  <title>Daily Question</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Daily Question home"><span class="mark">d.</span><span>daily question</span></a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><span id="theme-icon">☾</span></button>
+    </header>
+    <section class="question-area" id="question-wrap">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> A SMALL DAILY PROMPT</div>
+      <div class="date" id="date-label"></div>
+      <h1 id="question" aria-live="polite">A question is on its way…</h1>
+      <div class="answer-area">
+        <textarea id="answer" rows="4" aria-label="Your answer" placeholder="Answer however you like"></textarea>
+        <p class="privacy-note">Your data is not recorded.</p>
+      </div>
+      <button class="skip-button" id="skip-button" type="button">I don't know <span aria-hidden="true">↗</span></button>
+      <p class="hint" id="hint">One question. Take it wherever you like.</p>
+    </section>
+    <footer class="footer"><span>Made for a curious mind.</span><span id="counter"></span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
