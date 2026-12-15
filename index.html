@@ -21,11 +21,20 @@
       <div class="eyebrow"><span class="eyebrow-dot"></span> A SMALL DAILY PROMPT</div>
       <div class="date" id="date-label"></div>
       <h1 id="question" aria-live="polite">A question is on its way…</h1>
-      <div class="answer-area">
-        <textarea id="answer" rows="4" aria-label="Your answer" placeholder="Answer however you like"></textarea>
-        <p class="privacy-note">Your data is not recorded.</p>
-      </div>
-      <button class="skip-button" id="skip-button" type="button">I don't know <span aria-hidden="true">↗</span></button>
+      <form class="answer-area" id="answer-form">
+        <label class="sr-only" for="answer">Your answer</label>
+        <textarea id="answer" rows="4" placeholder="Answer however you like"></textarea>
+        <p class="privacy-note">Your data is not recorded. Your answer stays on this page.</p>
+        <div class="answer-actions">
+          <button class="submit-button" id="submit-button" type="submit">Submit answer <span aria-hidden="true">↗</span></button>
+          <button class="skip-button" id="skip-button" type="button">I don't know <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+      <section class="sample-answer" id="sample-answer" hidden aria-live="polite">
+        <div class="sample-label">A POSSIBLE ANSWER</div>
+        <p id="sample-answer-text"></p>
+        <span class="sample-footnote">Just one example — your answer can be completely different.</span>
+      </section>
       <p class="hint" id="hint">One question. Take it wherever you like.</p>
     </section>
     <footer class="footer"><span>Made for a curious mind.</span><span id="counter"></span></footer>
